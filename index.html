@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script> <!-- caminho chat.js-->
+
+</head>
+<body>
+    <div class="main-container">
+        <canvas id="myChart"></canvas> <!-- renderizar o grafico, uma tela em branco sendo um espaço reservado na sua página para o gráfico existir--> 
+    </div>
+
+    <div class="main-container">
+        <canvas id="myChart2"></canvas>
+    </div>
+
+</body>
+</html>
+<script>
+  // GRÁFICO EM LINHAS
+  const labelsHorario = ['12:00','13:00','14:00','15:00','16:00','17:00']; // Definindo o eixo x do gráfico em uma lista
+
+  const data = { // Constante de dados 
+    labels: labelsHorario, // Rótulo que referencia o eixo x
+    datasets: [{ //
+      label: 'Temperatura', // Nome do gráfico
+      backgroundColor: 'rgb(255, 99, 132)', //A cor da bolinha
+      borderColor: 'rgb(255, 99, 132)', // A cor da linha
+      data: [30, 29, 28, 25, 22, 23], // Definindo os dados do gráfico em uma lista
+    },
+    {
+      label: 'Umidade', // Nome do gráfico
+      backgroundColor: 'rgb(54, 162, 235)', //A cor da bolinha
+      borderColor: 'rgb(54, 162, 235)', // A cor da linha
+      data: [80, 82, 80, 85, 80, 83],  // Definindo os dados do gráfico em uma lista
+    }] // Lista de conjuntos de dados
+  };
+
+  const config = { // Tipo de configuração do gráfico
+    type: 'line', // Gráfico de linha
+    data: data, // Referenciando a constante data, onde foi declarado o conjunto de dados 
+    options: {}
+  };
+
+  // GRÁFICO EM BARRAS
+  const labelsMeses = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho']
+  const data2 = {
+    labels:labelsMeses,
+    datasets: [{
+      label: 'Temperatura média',
+      backgroundColor: 'rgb(255, 99, 132)', 
+      borderColor: 'rgb(255, 99, 132)', 
+      data: [22, 24, 27, 23, 20, 18], 
+    },
+    {
+      label: 'Umidade média',
+      backgroundColor: 'rgb(54, 162, 235)', 
+      borderColor: 'rgb(54, 162, 235)',
+      data: [82, 88, 87, 93, 89, 90], 
+    }]
+  };
+
+  const config2 = {
+    type: 'bar',
+    data: data2,
+    options: {}
+};
+</script>
+
+<script>
+  const myChart = new Chart( // "new Chart" - Criando um gráfico
+    document.getElementById('myChart'), // Demonstra onde será renderizado (Onde?)
+    config // A configuração de como será o gráfico (Como?)
+  );
+  
+  const myChart2 = new Chart(
+    document.getElementById('myChart2'),
+    config2 
+  );
+
+</script>
+
+</html>

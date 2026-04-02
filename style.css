@@ -1,0 +1,18 @@
+
+body{
+font-family: 'Times New Roman', Times, serif; /*Fonte utilizada*/
+background-color: azure; /*Cor da pagina*/
+margin: 0; /*Remove o espaço em branco que o navegador*/
+padding: 10px; /*Espaço interno*/
+display: flex; /**/
+flex-direction: row; /*Deixa em linha*/
+align-items: center; /*Deixar centralizado*/
+}
+
+.main-container {
+display: flex;
+flex-wrap: wrap; 
+justify-content: center;
+gap: 20px; /*Um corredor de 20 pixels entre um gráfico e outro*/
+width: 100%; /* Para ocupar toda a largura disponível da tela*/
+}
